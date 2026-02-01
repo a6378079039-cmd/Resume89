@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Open 3 Google Windows</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding:20px; }
+    button { padding:10px 14px; font-size:16px; }
+    .note { margin-top:12px; color:#555; }
+  </style>
+</head>
+<body>
+  <h2>3 Google windows (side-by-side)</h2>
+  <p>Click karke 3 windows open karen — har window mein Google khulega.</p>
+  <button id="open3">Open 3 Google Windows</button>
+  <div class="note">Note: Pop-up blocker aa sakta hai. Windows positioning kuch browsers mein restricted ho sakti hai.</div>
+
+  <script>
+    document.getElementById('open3').addEventListener('click', () => {
+      const width = Math.floor(screen.availWidth / 3);
+      const height = Math.floor(screen.availHeight * 0.85);
+      const lefts = [0, width, width * 2];
+      for (let i = 0; i < 3; i++) {
+        const opts = `toolbar=yes,location=yes,status=yes,menubar=yes,scrollbars=yes,resizable=yes,width=${width},height=${height},left=${lefts[i]},top=0`;
+        window.open('https://www.google.com', '_blank', opts);
+      }
+    });
+  </script>
+</body>
+</html>
