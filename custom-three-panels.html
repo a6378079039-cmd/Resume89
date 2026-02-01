@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>3 Panels — Google Custom Search</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding:12px; }
+    .grid { display:flex; gap:12px; }
+    .panel { flex:1; border:1px solid #ddd; padding:10px; min-height:300px; }
+    .search { display:flex; gap:8px; margin-bottom:8px; }
+    input { flex:1; padding:6px; }
+    button { padding:6px 8px; }
+    .result { border-top:1px solid #eee; padding:8px 0; }
+  </style>
+</head>
+<body>
+  <h2>3 Panels — Custom Search</h2>
+  <div class="grid">
+    <div class="panel" id="p1">
+      <div class="search"><input id="q1" placeholder="Search panel 1"><button onclick="doSearch(1)">Search</button></div>
+      <div class="results" id="r1"></div>
+    </div>
+    <div class="panel" id="p2">
+      <div class="search"><input id="q2" placeholder="Search panel 2"><button onclick="doSearch(2)">Search</button></div>
+      <div class="results" id="r2"></div>
+    </div>
+    <div class="panel" id="p3">
+      <div class="search"><input id="q3" placeholder="Search panel 3"><button onclick="doSearch(3)">Search</button></div>
+      <div class="results" id="r3"></div>
+    </div>
+  </div>
+
+  <script>
+    // Replace these with your own API key and CSE ID
+    const API_KEY = 'YOUR_GOOGLE_API_KEY';
+    const CSE_ID  = 'YOUR_CSE_ID';
+
+    async function doSearch(panel) {
+      const q = document.getElementById('q' + panel).value.trim();
+      if (!q) return alert('Kuch likhiye pehle.');
+      const resEl = document.getElementById('r' + panel);
+      resEl.innerHTML = 'Loading...';
+      try {
+        const url = `https://www.googleapis.com/customsearch/v1?key=${API_KEY}&cx=${CSE_ID}&q=${encodeURIComponent(q)}`;
+        const resp = await fetch(url);
+        const data = await resp.json();
+        if (data.error) {
+          resEl.innerHTML = '<div style="color:red">API error: ' + (data.error.message || JSON.stringify(data.error)) + '</div>';
+          return;
+        }
+        const items = data.items || [];
+        resEl.innerHTML = items.map(it => 
+          `<div class="result"><a href="${it.link}" target="_blank">${it.title}</a><div style="font-size:13px;color:#555">${it.snippet || ''}</div></div>`
+        ).join('') || '<div>No results</div>';
+      } catch (e) {
+        resEl.innerHTML = '<div style="color:red">Fetch error</div>';
+      }
+    }
+  </script>
+</body>
+</html>
